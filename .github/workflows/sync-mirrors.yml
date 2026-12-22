@@ -1,0 +1,57 @@
+name: Sync mirrors
+
+# Keeps the read-only mirrors in Hypothesa identical to their source repositories:
+# every branch and tag is copied, branches and tags deleted upstream are deleted here.
+# Pull-request refs are not copied. Nothing is ever pushed back to the sources.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-mirrors
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      repos: ${{ steps.read.outputs.repos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          rows = []
+          for line in open("mirrors.txt"):
+              if line.strip() and not line.startswith("#"):
+                  src, dst, *_ = line.rstrip("\n").split("\t")
+                  rows.append({"src": src, "dst": dst})
+          print("repos=" + json.dumps(rows))
+          PY
+
+  sync:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: ${{ fromJSON(needs.list.outputs.repos) }}
+    steps:
+      - name: Mirror ${{ matrix.repo.src }} -> Hypothesa/${{ matrix.repo.dst }}
+        env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          SRC: ${{ matrix.repo.src }}
+          DST: ${{ matrix.repo.dst }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --bare "https://github.com/${SRC}.git" src.git
+          cd src.git
+          git push --prune --force \
+            "https://x-access-token:${TOKEN}@github.com/Hypothesa/${DST}.git" \
+            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'

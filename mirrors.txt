@@ -1,0 +1,10 @@
+# source repository (owner/name)    mirror name in Hypothesa    description of the mirror (tab-separated)
+bibymaths/phoskintime	phoskintime	Mirror of bibymaths/phoskintime. The modelling engine: mechanism files compiled to SBML, simulated and fitted to time-resolved PTM, protein and RNA data, for any PTM and condition, with or without data.
+bibymaths/phoskintime-models	phoskintime-models	Mirror of bibymaths/phoskintime-models. A registry of reproducible models: each a study folder run through PhosKinTime, fitted or unfitted, with its provenance and licences.
+bibymaths/phoskintime-ude	phoskintime-ude	Mirror of bibymaths/phoskintime-ude. Learns what mechanistic models miss: neural-ODE and universal-differential-equation models built beside PhosKinTime (formerly phoscrosstalk).
+bibymaths/chronosptm	chronosptm	Mirror of bibymaths/chronosptm. One curated store for time-resolved PTM, protein and RNA measurements from published studies, served with units, value types and canonical ids.
+bibymaths/ptmweave	ptmweave	Mirror of bibymaths/ptmweave. Prior knowledge for models: PTM, kinase and TF networks from curated sources, restricted to the entities in your data, with canonical ids and per-edge licences.
+bibymaths/ptmcurve	ptmcurve	Mirror of bibymaths/ptmcurve. Usable curves from very sparse PTM time series (2-3 points): smoothing with uncertainty, keeping the raw data beside the curve. Rust.
+bibymaths/ptmlink	ptmlink	Mirror of bibymaths/ptmlink. Fills gaps in curated knowledge: calibrated enzyme-site predictions from Kinase Library motifs with OmniPath and STRING context. Rust core, Python bindings.
+bibymaths/KinOpt	KinOpt	Mirror of bibymaths/KinOpt. Estimates how strongly each kinase drives each phosphosite (alpha, beta weights) from time-resolved phosphoproteomics, under simplex constraints.
+bibymaths/TFOpt	TFOpt	Mirror of bibymaths/TFOpt. Estimates how strongly each transcription factor drives each mRNA from time series, under simplex constraints.

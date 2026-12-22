@@ -1,0 +1,26 @@
+title: "[Idea] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a new feature, data source, model or connection between tools.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be possible that isn't today?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: The analysis or question it would help with.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Data, papers or tools involved
+      description: Links, DOIs, and the licence of any data source if you know it.
